@@ -405,6 +405,9 @@
       Selected / route
      </span>
     </div>
+    <p class="subtle">
+     Model based on the supplied parking-lot reference: central lane, six bays, pillars, low walls, two demo cars and status lights. The geometry is recreated in Three.js, not extracted from an original CAD/GLB file.
+    </p>
    </section>
    <aside class="panel">
     <div class="panel-title">
@@ -455,6 +458,33 @@
       Reset demo
      </button>
     </div>
+    <h2>
+     Sensor / Azure Data
+    </h2>
+    <label for="apiUrl">
+     Read-only parking API URL (optional)
+    </label>
+    <input autocomplete="off" class="field" id="apiUrl" inputmode="url" placeholder="https://your-function.azurewebsites.net/api/getParking"/>
+    <div class="action-row">
+     <button class="btn" id="connectBtn">
+      Connect API
+     </button>
+     <button class="btn" id="demoBtn">
+      Demo Mode
+     </button>
+    </div>
+    <p class="subtle">
+     The endpoint should return an array of spots, or {"spots": [...]}, for example [{"id":"P1","occupied":true}]. Never enter a secret key into a public site. Configure CORS for your deployed domain.
+    </p>
+    <h2>
+     Shortest Path (Parking Lanes)
+    </h2>
+    <p class="subtle">
+     Shortest route from the front entrance to a free bay using Dijkstra's algorithm. Lane lengths are illustrative model units, not GPS road distances.
+    </p>
+    <div class="route-box" id="routeInfo">
+     No route selected.
+    </div>
    </aside>
   </main>
   <script type="module">
@@ -471,7 +501,7 @@
   },{
       id:'P3',status:'free',distanceCm:127
   },{
-      id:'P4',status:'occuppied',distanceCm:130
+      id:'P4',status:'free',distanceCm:130
   },{
       id:'P5',status:'occupied',distanceCm:23
   },{
@@ -486,7 +516,7 @@
       },P3:{
           x:-3.1,z:-3.25
       },P4:{
-          x:3.1,z:0
+          x:3.1,z:3.25
       },P5:{
           x:3.1,z:0
       },P6:{
