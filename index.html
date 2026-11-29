@@ -766,14 +766,6 @@
       }
       box(10.7,.07,.07,rail,0,2.55,-5.45);
       for(const x of [-5.35,5.35])for(const z of [-5.45,5.42])box(.08,2.6,.08,rail,x,1.25,z);
-      const pillarMat=new THREE.MeshStandardMaterial({
-          color:0x596775,roughness:.87
-      });
-      for(const x of [-1.62,1.62])for(const z of [-1.55,1.5]){
-          const m=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,2.65,20),pillarMat);
-          m.position.set(x,1.34,z);
-          scene.add(m);
-      }
       for(const id of Object.keys(positions)){
           const p=positions[id];
           const mat=new THREE.MeshStandardMaterial({
@@ -794,7 +786,7 @@
               color:0x22dd88,emissive:0x11bb77,emissiveIntensity:.65
           }));
           lamp.rotation.x=0;
-          lamp.position.set(p.x+(p.x<0?-.89:.89),.105,p.z-1.05);
+          lamp.position.set(p.x, 0.105, p.z);
           scene.add(lamp);
           spotMeshes[id].userData.lamp=lamp;
           carMeshes[id]=addCar(id,id==='P3'?0x10a9dc:0xd83e4f);
