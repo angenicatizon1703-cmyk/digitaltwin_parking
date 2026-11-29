@@ -792,8 +792,7 @@
           carMeshes[id]=addCar(id,id==='P3'?0x10a9dc:0xd83e4f);
       }
       const entrance=textSprite('ENTRY');
-      entrance.scale.set(2.15, 0.75, 1);
-      entrance.position.set(0, 0.56, 5.65);
+      entrance.position.set(0,.5,5.65);
       scene.add(entrance);
       renderer.domElement.addEventListener('pointerup',event=>{
           if(Math.abs((event.clientX-(pointer.downX??event.clientX)))>8||Math.abs((event.clientY-(pointer.downY??event.clientY)))>8)return;
