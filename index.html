@@ -786,13 +786,14 @@
               color:0x22dd88,emissive:0x11bb77,emissiveIntensity:.65
           }));
           lamp.rotation.x=0;
-          lamp.position.set(p.x, 0.105, p.z);
+          lamp.position.set(p.x, 2.85, p.z);
           scene.add(lamp);
           spotMeshes[id].userData.lamp=lamp;
           carMeshes[id]=addCar(id,id==='P3'?0x10a9dc:0xd83e4f);
       }
       const entrance=textSprite('ENTRANCE');
-      entrance.position.set(0,.5,5.65);
+      entrance.scale.set(2.15, 0.75, 1);
+      entrance.position.set(0, 0.56, 5.65);
       scene.add(entrance);
       renderer.domElement.addEventListener('pointerup',event=>{
           if(Math.abs((event.clientX-(pointer.downX??event.clientX)))>8||Math.abs((event.clientY-(pointer.downY??event.clientY)))>8)return;
